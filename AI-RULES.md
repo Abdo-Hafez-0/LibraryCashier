@@ -47,9 +47,9 @@ supplies.
 | ----------------- | ----------------------------------------------------------------------- |
 | Language          | C#                                                                       |
 | Desktop framework | Windows Forms (WinForms)                                                 |
-| Target platform   | Windows 7-compatible .NET Framework (exact version finalized in Phase 0) |
+| Target platform   | .NET Framework 4.8, x86 (Windows 7 SP1 compatible)                      |
 | Database          | SQLite (local single-file database: library.db)                          |
-| Data access       | C# SQLite provider (selected for Windows 7 compatibility, .NET Framework version, stability, transaction support, deployment needs) |
+| Data access       | System.Data.SQLite.Core 1.0.117                                         |
 | Architecture      | Layered (Presentation - Application/Services - Domain - Infrastructure - SQLite) |
 
 ### Hard Constraints
@@ -131,10 +131,10 @@ LibraryCashier/
 ## 3. Current Development Phase
 
 - **Phase: Phase 0 - Project Preparation** (per Work-Flow.md).
-- The repository currently contains only the three source documents and the AI
-  governance files. There is **no solution, no source project, no Git
-  repository, and no database yet**.
-- No application functionality has been implemented.
+- The Visual Studio solution (`LibraryCashier.sln`) and four projects exist
+  under `src/`. The Git repository is initialized with `main` as the primary
+  branch. Coding conventions are documented in `docs/CODING-CONVENTIONS.md`.
+  There is **no database and no application functionality yet**.
 - Detailed, up-to-date progress is tracked in docs/AI-PROGRESS.md.
 
 ---

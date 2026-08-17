@@ -6,81 +6,90 @@ Governance ruleset: /AI-RULES.md
 Source of truth: Project-Context.md, Project-Structure.md, Work-Flow.md
 
 This file serves both AI agents and human developers. It is the single
-persistent development memory for the project. It tracks the current phase,
-current objective, completed work, current work, files created, files
-modified, important decisions, known issues, the next step, and the last
-development task.
+persistent development memory for the project.
 
 ---
 
 ## Current Project Phase
 
-**Phase 0 - Project Preparation** (per Work-Flow.md).
+**Phase 0 — Project Preparation** (per Work-Flow.md). All Phase 0 tasks are
+complete.
 
 ---
 
 ## Current Objective
 
-Initialize the local Git repository for the LibraryCashier project and prepare
-it for the future GitHub repository: create the repository with a `main`
-branch and stage the existing project context and governance files. The Visual
-Studio solution, source projects, NuGet packages, database, runtime data, and
-application source code are NOT created in this step. Nothing is committed and
-nothing is pushed.
-
----
+Establish basic coding conventions and complete Phase 0 preparation.
 
 ---
 
 ## Completed Work
 
-- Created the AI governance ruleset (AI-RULES.md).
-- Created this persistent development memory (docs/AI-PROGRESS.md).
-- Investigated the SQLite provider options and recorded that the decision is
-  NOT finalized (System.Data.SQLite.Core 1.0.118/1.0.119 are deprecated).
-- Established multi-developer Git governance:
-  - Added AI-RULES.md Section 11 (Collaborative Git Development Rules) and
-    updated the intro to define the project as a multi-developer repository.
-  - Created CONTRIBUTING.md, .gitignore, and README.md.
-  - Restructured docs/AI-PROGRESS.md for AI + human use.
-- Performed a documentation consistency cleanup:
-  - Fixed README.md documentation links (the root source-of-truth documents
-    were incorrectly referenced under docs/).
-  - Removed global *.dll, *.exe, and *.pdb rules from .gitignore (build output
-    remains ignored through bin/, obj/, Debug/, Release/, x64/, x86/,
-    artifacts/, etc.).
-  - Added AI-RULES.md section 11.9 (Code Review and Approval of AI-Generated
-    Code).
-- Initialized the local Git repository:
-  - Created a Git repository with the default branch `main`.
-  - Staged the initial project context and governance files for the human
-    developer's initial commit.
-  - Verified that runtime/build files are ignored per .gitignore.
+### Solution Foundation (previous task)
+
+- Created `LibraryCashier.sln` at the repository root.
+- Created four projects under `src/`:
+  - `LibraryCashier.Domain` (class library)
+  - `LibraryCashier.Application` (class library)
+  - `LibraryCashier.Infrastructure` (class library)
+  - `LibraryCashier.Presentation` (WinForms WinExe — startup project)
+- All four projects target `.NET Framework 4.8`, platform `x86`.
+- Configured project references per documented architecture:
+  - Domain → (no references)
+  - Application → Domain
+  - Infrastructure → Domain, Application
+  - Presentation → Application, Infrastructure
+- Installed `System.Data.SQLite.Core 1.0.117` only in Infrastructure via
+  `packages.config`.
+- Created the initial project folder structure per Project-Structure.md.
+- Created `.gitkeep` files in empty directories to preserve them in Git.
+- Configured Presentation as WinForms startup (OutputType = WinExe).
+- Created minimal startup files: `Program.cs`, `MainForm.cs`,
+  `MainForm.Designer.cs`, `MainForm.resx`.
+- Successfully built the solution (Debug and Release, x86).
+
+### Coding Conventions (this task)
+
+- Created `docs/CODING-CONVENTIONS.md` covering:
+  - General C# naming (namespaces, classes, interfaces, methods, properties,
+    fields, constants, locals, parameters, enums, access modifiers).
+  - File and folder naming.
+  - Formatting (indentation, braces, spacing, line length, using directives).
+  - WinForms conventions (forms, controls, event handlers, designer code,
+    UI/business-logic separation).
+  - Architecture dependency direction.
+  - Database/SQLite naming conventions (for future phases).
+  - Comments, error handling, logging guidance.
+  - Git (references CONTRIBUTING.md and AI-RULES.md).
+- Updated `AI-RULES.md` Section 3 to correct stale project-state claims
+  (solution and projects now exist, Git repository exists).
+- Updated `AI-RULES.md` technology stack table to reflect finalized .NET
+  Framework 4.8 and System.Data.SQLite.Core 1.0.117.
+- Updated `README.md` documentation list to include
+  `docs/CODING-CONVENTIONS.md`.
 
 ---
 
 ## Current Work
 
-None in progress. Multi-developer Git governance is in place. The next
-implementation step (after approval) is creating the Visual Studio solution
-and the four projects.
+None in progress. All Phase 0 tasks per Work-Flow.md are complete.
 
 ---
 
 ## Files Created
 
-- None by this task. Only Git metadata under `.git/` was created by `git init`;
-  no source or content files were created.
+- `d:\LibraryCashier\docs\CODING-CONVENTIONS.md`
 
 ---
 
 ## Files Modified
 
-- `d:\Projects\LibraryCashier\docs\AI-PROGRESS.md` (this file; recorded the Git
-  initialization task).
-- No application source files exist and were not touched. README.md, AI-RULES.md,
-  CONTRIBUTING.md, Project-Context.md, Project-Structure.md, Work-Flow.md, and
-  .gitignore were staged but not modified in this task.
+- `d:\LibraryCashier\AI-RULES.md` (corrected stale Section 3 project-state
+  claims; updated technology stack table).
+- `d:\LibraryCashier\README.md` (added `docs/CODING-CONVENTIONS.md` to
+  documentation list).
+- `d:\LibraryCashier\docs\AI-PROGRESS.md` (this file; recorded coding
+  conventions task).
 
 ---
 
@@ -90,172 +99,90 @@ and the four projects.
 
 - **Language:** C#
 - **Desktop framework:** WinForms
-- **Target framework:** .NET Framework 4.8 (`net48`) - the last .NET Framework
-  version supported by Windows 7 SP1.
-- **Platform target:** x86 - safe on both 32-bit and 64-bit Windows 7 (via
-  WOW64).
-- **Database:** SQLite (local single-file database: library.db).
-- **SQLite provider:** System.Data.SQLite.Core.
-- **SQLite provider version:** 1.0.117 (approved for DEVELOPMENT). Do NOT
-  upgrade the package automatically.
-- **Mandatory before delivery:** the final application must pass a Windows 7
-  SP1 x86 deployment smoke test before delivery.
+- **Target framework:** .NET Framework 4.8 (`net48`)
+- **Platform target:** x86
+- **Database:** SQLite (local single-file: library.db)
+- **SQLite provider:** System.Data.SQLite.Core 1.0.117 (do NOT upgrade)
+- **Mandatory before delivery:** Windows 7 SP1 x86 deployment smoke test.
 
-### Still valid (unchanged)
+### Project Dependency Structure
 
-- **Target framework: .NET Framework 4.8** (`net48`) - the last .NET Framework
-  version supported by Windows 7 SP1; supports WinForms; installable on the
-  client machine.
-- **Platform target: x86** - safe on both 32-bit and 64-bit Windows 7 (via
-  WOW64), best fit for legacy POS drivers and a resource-limited old PC.
+```text
+Presentation → Application, Infrastructure
+Infrastructure → Domain, Application
+Application → Domain
+Domain → (no dependencies)
+```
 
-### SQLite provider/version: APPROVED (System.Data.SQLite.Core 1.0.117)
+### Coding Conventions
 
-The earlier proposal System.Data.SQLite.Core 1.0.119 is REJECTED. NuGet marks
-both 1.0.118 and 1.0.119 as "deprecated because it has critical bugs." The
-System.Data.SQLite.Core package has NO 2.x release, so its latest usable
-series is effectively discontinued for new projects. **System.Data.SQLite.Core
-1.0.117 is approved for development.** Do NOT upgrade the package
-automatically; the final application must pass a Windows 7 SP1 x86 deployment
-smoke test before delivery.
-
-Options considered:
-
-1. **System.Data.SQLite.Core** - REJECTED. Latest is 1.0.119 (deprecated,
-   critical bugs); 1.0.118 also deprecated; no 2.x line exists.
-
-2. **System.Data.SQLite 2.x (2.0.1 - 2.0.4)** - the actively maintained,
-   NOT deprecated successor series. 2.0.4 (2026-08-04) targets .NET Framework
-   4.7.1+ and .NET Standard 2.0, so it is compatible with our net48 target
-   (which also runs on Windows 7 SP1). However, the 2.x series introduced a
-   MAJOR native architecture change: it is no longer self-contained. It now
-   P/Invokes into a separate native package (SourceGear.sqlite3, providing
-   "e_sqlite3"), which is a ~26 MB package of SQLite builds for many
-   platforms, and the bundled MSVC runtime was removed. This means: an extra
-   native dependency, a more complex offline deployment, and Windows 7 SP1
-   x86 native support that is UNVERIFIED. Because the exact native build for
-   an old 32-bit Windows 7 machine (and whether it needs a VC runtime present)
-   is not confirmed, 2.x cannot yet be confidently justified for our exact
-   target.
-
-3. **System.Data.SQLite.Core 1.0.117 (or full System.Data.SQLite 1.0.117)** -
-   NOT deprecated (only 1.0.118 and 1.0.119 are flagged). This is the classic,
-   battle-tested, self-contained model: it bundles its own native
-   SQLite.Interop.dll for BOTH x86 and x64 (deployed automatically by the
-   package build targets), targets .NET Framework 2.0-4.6+ (fully compatible
-   with net48), is proven on Windows 7 SP1 x86, provides full native SQLite
-   transactions (ADO.NET BeginTransaction), and deploys easily and fully
-   offline with no extra native dependency. Drawbacks: the bundled SQLite
-   engine is older (2022) and this line is no longer actively maintained.
-   The exact nature of the "critical bugs" that deprecated 1.0.118/1.0.119
-   should be verified to confirm they do not affect 1.0.117 (the deprecation
-   notes flag only 1.0.118 and 1.0.119, strongly suggesting the defects were
-   introduced in those two releases).
-
-### Conclusion
-
-The most confidently-compatible candidate for the hard constraints is
-**System.Data.SQLite.Core 1.0.117** (self-contained native engine, x86, .NET
-Framework 4.8, Windows 7 SP1, offline, full transactions, no extra native
-dependency, not deprecated). The long-term-maintained alternative is
-**System.Data.SQLite 2.0.4**, but it requires validation that its new
-SourceGear.sqlite3 native library supports Windows 7 SP1 x86 (and any VC
-runtime it needs) before it can be used.
-
-This decision is APPROVED for development (System.Data.SQLite.Core 1.0.117).
-A Windows 7 SP1 x86 deployment smoke test remains mandatory before final
-delivery.
+- Documented in `docs/CODING-CONVENTIONS.md`.
+- 4-space indentation, Allman braces, PascalCase types/methods/properties,
+  `_camelCase` private fields, `I`-prefixed interfaces.
+- Business logic must not be placed inside Forms or UserControls.
+- Parameterized SQL queries; explicit transactions for multi-step operations.
+- Comments explain intent, not code.
 
 ### Git / Collaboration
 
-- The project is a multi-developer Git repository. See AI-RULES.md section 11
-  and CONTRIBUTING.md for the workflow: `main` is stable/protected, work on
-  `feature/<slug>` / `fix/<slug>` branches, review before merging, no
-  auto-commit or auto-push by AI, update AI-PROGRESS.md after every task.
-- AI-generated code is not considered approved merely because it compiles; a
-  human developer must review and test AI-generated changes before merging
-  (AI-RULES.md section 11.9).
-- Git repository exists / main / staged
-
-### General
-
-- No application source code was changed.
-- No NuGet packages were installed. Per AI-RULES.md rule 6, the provider and
-  version still need explicit approval before any package is installed.
-- Architecture was NOT redesigned; it remains as described in Project-Context.md
-  and Project-Structure.md (layered: Presentation - Application - Domain -
-  Infrastructure - SQLite).
+- Multi-developer Git repository. See AI-RULES.md Section 11 and
+  CONTRIBUTING.md.
+- AI-generated code requires human review before merging.
 
 ---
 
 ## Current State
 
-- **Git repository:** EXISTS (initialized locally; `.git/` present).
-- **Branch:** `main`.
-- **Files staged:** the initial project context and governance files are staged
-  (README.md, AI-RULES.md, CONTRIBUTING.md, Project-Context.md,
-  Project-Structure.md, Work-Flow.md, docs/AI-PROGRESS.md, .gitignore).
-- **GitHub remote:** NONE (not configured).
-- **Commit:** NONE (no commit has been created; the human developer will
-  perform the initial commit).
-
-There is still no Visual Studio solution, no source project, and no database.
-.NET Framework 4.8, the x86 platform target, and System.Data.SQLite.Core
-1.0.117 are approved.
+- **Git branch:** `feature/phase0-solution`
+- **Git working tree:** modified files (`.gitignore`, `AI-RULES.md`,
+  `README.md`, `docs/AI-PROGRESS.md`); untracked files
+  (`LibraryCashier.sln`, `src/`, `docs/CODING-CONVENTIONS.md`). No commits
+  have been created on this branch — all changes are staged for human review.
+- **Solution status:** `LibraryCashier.sln` exists with all four projects.
+- **Project status:**
+  - LibraryCashier.Domain — class library, net48, x86, compiles ✓
+  - LibraryCashier.Application — class library, net48, x86, refs Domain,
+    compiles ✓
+  - LibraryCashier.Infrastructure — class library, net48, x86, refs Domain +
+    Application, System.Data.SQLite.Core 1.0.117, compiles ✓
+  - LibraryCashier.Presentation — WinExe, net48, x86, refs Application +
+    Infrastructure, startup project, compiles ✓
+- **Build status:** ✅ successful (both Debug and Release, x86).
+- **Package status:** System.Data.SQLite.Core 1.0.117 in Infrastructure only.
 
 ---
 
 ## Known Issues
 
-- System.Data.SQLite.Core 1.0.119 and 1.0.118 are DEPRECATED (critical bugs)
-  and must not be used.
-- System.Data.SQLite.Core has no 2.x line; its latest usable series is the
-  classic 1.0.117 (not deprecated) or the full System.Data.SQLite 1.0.117.
-- System.Data.SQLite 2.x (2.0.4) is actively maintained but its new separate
-  native package (SourceGear.sqlite3 / e_sqlite3) has UNVERIFIED support for
-  Windows 7 SP1 x86 and adds a ~26 MB native dependency and deployment
-  complexity; it also removed the bundled MSVC runtime.
-- The exact "critical bugs" that deprecated 1.0.118/1.0.119 are not fully
-  documented in the gathered sources; they should be checked to confirm they
-  do not affect 1.0.117 before locking it in.
-- SQLite provider/version decision requires human approval (AI-RULES.md rule 6).
-- Client machine architecture and printer/scanner driver architecture are not
-  documented in the project files; the x86 decision is safe on either but
-  should be confirmed with the client before Phase 22.
-- No solution or projects created yet.
-- No initial commit has been created yet (files are staged; the human developer
-  will commit and set up GitHub).
-- System.Data.SQLite.Core 1.0.117 is approved for development, but a Windows 7
+- System.Data.SQLite.Core 1.0.119 and 1.0.118 are DEPRECATED and must not be
+  used.
+- System.Data.SQLite.Core 1.0.117 is approved for development; a Windows 7
   SP1 x86 deployment smoke test remains mandatory before final delivery.
+- `System.Data.SQLite.dll` (managed) is not yet copied to the Presentation
+  output because Infrastructure has no code using SQLite types. Will resolve
+  when Infrastructure code is implemented in Phase 2.
+- `nuget.exe` was downloaded to the repo root for package installation; it is
+  gitignored.
+- No commits have been created on `feature/phase0-solution` — all changes
+  await human review.
 
 ---
 
 ## Next Step
 
-Create the Visual Studio solution and the four .NET Framework 4.8 x86 projects:
+**Phase 1 — Domain Design:** create the core business entities (Product,
+Category, Sale, SaleItem, Return, ReturnItem, InventoryTransaction,
+OperationLog) and enums (SaleStatus, ReturnStatus, InventoryOperationType).
 
-- Create `LibraryCashier.sln`.
-- Create the four projects: LibraryCashier.Domain, LibraryCashier.Application,
-  LibraryCashier.Infrastructure, LibraryCashier.Presentation, targeting
-  .NET Framework 4.8 (net48), platform x86.
-- Configure project references.
-- Install System.Data.SQLite.Core 1.0.117 in the Infrastructure project.
-- Establish the initial folder structure (per Project-Structure.md).
-- Establish basic coding conventions.
-
-Per Work-Flow.md, do not advance to Phase 1 (Domain Design) until this phase
-results in a solution that compiles successfully.
+All Phase 0 tasks per Work-Flow.md are complete.
 
 ---
 
 ## Last Development Task
 
-**Initialize local Git repository for collaborative development.** (Phase 0):
+**Establish basic coding conventions.** (Phase 0):
 
-- Initialized a Git repository with the default branch `main`.
-- Staged the initial project context and governance files.
-- Verified that runtime/build files are ignored per .gitignore.
-- Recorded this task in docs/AI-PROGRESS.md.
-
-No commit was created, no remote was added, nothing was pushed, and no
-solution, source project, package, or runtime data was created.
+- Created `docs/CODING-CONVENTIONS.md`.
+- Corrected stale project-state information in `AI-RULES.md`.
+- Updated `README.md` documentation list.
+- Verified solution builds (Debug and Release, x86).

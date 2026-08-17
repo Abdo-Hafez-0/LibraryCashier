@@ -16,6 +16,7 @@ Inventory Management System** for a small library/stationery shop.
 - `Project-Context.md` - project scope and requirements
 - `Project-Structure.md` - intended solution structure
 - `Work-Flow.md` - phased development workflow
+- `docs/CODING-CONVENTIONS.md` - coding conventions
 - `docs/AI-PROGRESS.md` - persistent development progress
 
 ## Contributing

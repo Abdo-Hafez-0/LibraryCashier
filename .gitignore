@@ -50,3 +50,5 @@ logs/
 Thumbs.db
 Desktop.ini
 *.orig
+# === Downloaded tools ===
+nuget.exe
