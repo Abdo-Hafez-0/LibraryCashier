@@ -1,0 +1,52 @@
+# === Visual Studio / IDE ===
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vshost.exe
+*.vshost.exe.config
+*.vshost.exe.manifest
+*.ncb
+*.opendb
+*.ipch
+
+# === Build output ===
+bin/
+obj/
+Debug/
+Release/
+x64/
+x86/
+*.cache
+*.nupkg
+packages/
+.publish/
+artifacts/
+TestResults/
+
+# === Runtime / user database files ===
+data/*.db
+data/*.db-*
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+!data/.gitkeep
+*.sqlite
+*.sqlite3
+
+# === Backups / exports / logs ===
+backups/
+exports/
+logs/
+*.log
+*.bak
+*.tmp
+*.old
+
+# === OS / misc generated ===
+Thumbs.db
+Desktop.ini
+*.orig
