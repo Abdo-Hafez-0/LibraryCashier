@@ -60,6 +60,22 @@
     <EmbeddedResource Include="Forms\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>
+    <Compile Include="Prototype\Theme\ProtoTheme.cs" />
+    <Compile Include="Prototype\Controls\CardPanel.cs" />
+    <Compile Include="Prototype\Controls\StatCard.cs" />
+    <Compile Include="Prototype\Controls\NavButton.cs" />
+    <Compile Include="Prototype\Controls\BarChart.cs" />
+    <Compile Include="Prototype\Controls\DemoDialog.cs" />
+    <Compile Include="Prototype\DemoData\DemoData.cs" />
+    <Compile Include="Prototype\Views\DashboardView.cs" />
+    <Compile Include="Prototype\Views\CashierView.cs" />
+    <Compile Include="Prototype\Views\ProductsView.cs" />
+    <Compile Include="Prototype\Views\InventoryView.cs" />
+    <Compile Include="Prototype\Views\SalesHistoryView.cs" />
+    <Compile Include="Prototype\Views\ReturnsView.cs" />
+    <Compile Include="Prototype\Views\ReportsView.cs" />
+    <Compile Include="Prototype\Views\BackupRestoreView.cs" />
+    <Compile Include="Prototype\Views\SettingsView.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.117.0\build\net46\Stub.System.Data.SQLite.Core.NetFramework.targets" Condition="Exists('..\..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.117.0\build\net46\Stub.System.Data.SQLite.Core.NetFramework.targets')" />
